@@ -1189,7 +1189,7 @@ html.skOn{overflow:hidden}
 
     
     <div class="support rv"><div><span class="tag">Human support</span><h3>Talk to a real person</h3><p>I read and answer every message myself. Pick the channel you like.</p></div>
-      <div class="supRow"><a class="cbtn ghost mailLink" id="supMail" href="#contact"></a><a class="cbtn ghost" href="https://www.instagram.com/s.k___128/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="cbtn ghost" href="https://chat.whatsapp.com/DFt08yIVuMXEgXNSG8exYI" target="_blank" rel="noopener noreferrer">WhatsApp group</a></div></div>
+      <div class="supRow"><a class="cbtn ghost mailLink" id="supMail" href="#contact"></a><a class="cbtn ghost" href="https://www.instagram.com/s.k___128/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="cbtn ghost" href="https://wa.me/917033718817" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
   </div>
 </section>
 
@@ -1202,7 +1202,7 @@ html.skOn{overflow:hidden}
       <div class="stage" id="stage" role="img" aria-label="Cinematic scene: a man in a cream suit stands on a red stage with arms open while paper sheets printed with social media logos burst into the air around him and drift down to the floor. The scene plays as you scroll.">
         <canvas id="sceneCv" aria-hidden="true"></canvas>
         <span class="hint" id="sceneHint" aria-hidden="true">Scroll</span>
-        <div class="igWrap"><a class="igLink" href="https://www.instagram.com/s.k___128/" target="_blank" rel="noopener noreferrer" aria-label="Follow on Instagram, opens in a new tab">Instagram <b>@s.k___128</b></a><a class="igLink li" href="https://www.linkedin.com/in/sk-aayan-3b7868442" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn, opens in a new tab">LinkedIn <b>Connect</b></a><a class="igLink th" href="https://www.threads.com/@s.k___128" target="_blank" rel="noopener noreferrer" aria-label="Follow on Threads, opens in a new tab">Threads <b>@s.k___128</b></a><a class="igLink fb" href="https://www.facebook.com/share/1CmW4TKZTf/" target="_blank" rel="noopener noreferrer" aria-label="Open Facebook, opens in a new tab">Facebook <b>Follow</b></a><a class="igLink yt" href="https://www.youtube.com/@battlebazaar.official" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube channel, opens in a new tab">YouTube <b>Subscribe</b></a><a class="igLink wa" href="https://chat.whatsapp.com/DFt08yIVuMXEgXNSG8exYI" target="_blank" rel="noopener noreferrer" aria-label="Join the WhatsApp group, opens in a new tab">WhatsApp <b>Join</b></a></div>
+        <div class="igWrap"><a class="igLink" href="https://www.instagram.com/s.k___128/" target="_blank" rel="noopener noreferrer" aria-label="Follow on Instagram, opens in a new tab">Instagram <b>@s.k___128</b></a><a class="igLink li" href="https://www.linkedin.com/in/sk-aayan-3b7868442" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn, opens in a new tab">LinkedIn <b>Connect</b></a><a class="igLink th" href="https://www.threads.com/@s.k___128" target="_blank" rel="noopener noreferrer" aria-label="Follow on Threads, opens in a new tab">Threads <b>@s.k___128</b></a><a class="igLink fb" href="https://www.facebook.com/share/1CmW4TKZTf/" target="_blank" rel="noopener noreferrer" aria-label="Open Facebook, opens in a new tab">Facebook <b>Follow</b></a><a class="igLink yt" href="https://www.youtube.com/@battlebazaar.official" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube channel, opens in a new tab">YouTube <b>Subscribe</b></a><a class="igLink wa" href="https://wa.me/917033718817" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp, opens in a new tab">WhatsApp <b>Chat</b></a></div>
       </div>
     </div>
   </div>
@@ -1429,7 +1429,7 @@ renderWork();
     brands.innerHTML = CONFIG.projects.map((p, i) => { const inner = `<span class="lt"><img src="${p.logo}" alt="${p.t} logo" loading="lazy" decoding="async"></span><b>${p.t}</b><small>${p.tag}</small>`; return `<li style="--d:${(i*.08).toFixed(2)}s">${p.url ? `<a class="bl" href="${p.url}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${p.t}">${inner}</a>` : inner}</li>`; }).join("");
   }
   const soc = $("#socRow");
-  if (soc) soc.innerHTML = [["Instagram","https://www.instagram.com/s.k___128/"],["LinkedIn","https://www.linkedin.com/in/sk-aayan-3b7868442"],["Threads","https://www.threads.com/@s.k___128"],["Facebook","https://www.facebook.com/share/1CmW4TKZTf/"],["YouTube","https://www.youtube.com/@battlebazaar.official"],["WhatsApp","https://chat.whatsapp.com/DFt08yIVuMXEgXNSG8exYI"]]
+  if (soc) soc.innerHTML = [["Instagram","https://www.instagram.com/s.k___128/"],["LinkedIn","https://www.linkedin.com/in/sk-aayan-3b7868442"],["Threads","https://www.threads.com/@s.k___128"],["Facebook","https://www.facebook.com/share/1CmW4TKZTf/"],["YouTube","https://www.youtube.com/@battlebazaar.official"],["WhatsApp","https://wa.me/917033718817"]]
     .map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join("");
   const mail = $("#supMail"); if (mail) { mail.href = "mailto:" + CONFIG.email; mail.textContent = CONFIG.email; }
   const els = $$(".lp .rv"); els.forEach((el, i) => { if (!el.style.getPropertyValue("--d")) el.style.setProperty("--d", ((i % 4) * .08).toFixed(2) + "s"); });
@@ -1882,7 +1882,7 @@ function boot(){
     const motes = Array.from({ length: 46 }, () => ({ x: rng() * PW, y: 120 + rng() * 700, r: .7 + rng() * 1.8, sp: 4 + rng() * 10, ph: rng() * 6.28 }));
 
     /* ---------- Instagram sheets are links ---------- */
-    const LINKS = { 0: ["https://www.instagram.com/s.k___128/", "Open Instagram @s.k___128"], 4: ["https://www.linkedin.com/in/sk-aayan-3b7868442", "Open LinkedIn profile"], 5: ["https://www.threads.com/@s.k___128", "Open Threads @s.k___128"], 2: ["https://www.facebook.com/share/1CmW4TKZTf/", "Open Facebook profile"], 3: ["https://www.youtube.com/@battlebazaar.official", "Open YouTube channel"], 1: ["https://chat.whatsapp.com/DFt08yIVuMXEgXNSG8exYI", "Join WhatsApp group"] }, cam = { k: 1, ox: 0, oy: 0 };
+    const LINKS = { 0: ["https://www.instagram.com/s.k___128/", "Open Instagram @s.k___128"], 4: ["https://www.linkedin.com/in/sk-aayan-3b7868442", "Open LinkedIn profile"], 5: ["https://www.threads.com/@s.k___128", "Open Threads @s.k___128"], 2: ["https://www.facebook.com/share/1CmW4TKZTf/", "Open Facebook profile"], 3: ["https://www.youtube.com/@battlebazaar.official", "Open YouTube channel"], 1: ["https://wa.me/917033718817", "Chat on WhatsApp"] }, cam = { k: 1, ox: 0, oy: 0 };
     const hitIG = (ev) => {
       const r = cv.getBoundingClientRect(), px = (ev.clientX - r.left - cam.ox) / cam.k, py = (ev.clientY - r.top - cam.oy) / cam.k;
       for (const P of papers.slice().sort((a, b) => b.z - a.z)) { const h = P.h; if (!h) continue;
