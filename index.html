@@ -104,7 +104,6 @@ html.entryOn body > :not(#entry){visibility:hidden!important}
 @keyframes epGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
 @keyframes epPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{transform:scale(1.06);box-shadow:0 0 0 16px rgba(255,255,255,0)}}
 #entryVid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;background:#000;z-index:2}
-@media (min-aspect-ratio:4/3){#entryVid{object-fit:cover}}
 #entrySkip{z-index:3}
 #entry canvas{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform}
 #entrySkip{position:absolute;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));background:none;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.7);font:500 11px/1 var(--f-mono,monospace);letter-spacing:.2em;text-transform:uppercase;padding:11px 16px;cursor:pointer;transition:.25s}
@@ -1009,7 +1008,49 @@ html.skOn{overflow:hidden}
 <noscript><style>.rv,.brands li{opacity:1!important;transform:none!important}.bars rect{transform:none!important}</style></noscript>
 </head>
 <body>
-<script>/* no intro: the site opens directly */window.__entryDone=true;window.whenSite=function(fn){fn();};</script>
+<div id="entry" aria-hidden="true"><video id="entryVid" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video><button id="entrySound" type="button" hidden><i>&#9835;</i><b>Tap for sound</b></button><button id="entrySkip" type="button" aria-label="Skip intro">Skip intro</button></div>
+<script>/* Entry: a 7 second video (with sound). The site opens at exactly 7.0 s after the video starts playing.
+   Slow / data-saver connections, blocked autoplay or any video error skip it, so nobody ever waits on a black screen. */
+(() => {
+  const de = document.documentElement, root = document.getElementById("entry"), v = document.getElementById("entryVid");
+  const snd = document.getElementById("entrySound"), skip = document.getElementById("entrySkip");
+  const LEN = 7000;
+  window.__entryDone = false;
+  window.whenSite = fn => { if (window.__entryDone) fn(); else document.addEventListener("entry:done", fn, { once:true }); };
+  let done = false, started = false, tEnd = 0, tStart = 0;
+  const finish = fast => {
+    if (done) return; done = true; clearTimeout(tEnd); clearTimeout(tStart);
+    de.classList.remove("entryOn"); window.__entryDone = true;
+    document.dispatchEvent(new Event("entry:done"));
+    requestAnimationFrame(() => { try { window.ScrollTrigger && ScrollTrigger.refresh(); } catch(_){} });
+    try { v.pause(); v.removeAttribute("src"); v.load(); } catch(_){}
+    root.style.transition = "opacity " + (fast ? .2 : .3) + "s linear"; root.style.opacity = "0";
+    setTimeout(() => root.remove(), 450);
+  };
+  const c = navigator.connection || {};
+  const slow = c.saveData || /(^|-)2g$/.test(c.effectiveType || "");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || slow) { root.remove(); window.__entryDone = true; return; }
+  de.classList.add("entryOn");
+  skip.addEventListener("click", () => finish(true));
+  addEventListener("keydown", e => { if (!done && (e.key === "Escape" || e.key === "Enter")) finish(true); });
+  const unmute = () => { try { v.muted = false; v.volume = 1; } catch(_){} snd.hidden = true; };
+  ["pointerdown", "keydown", "touchstart"].forEach(t => addEventListener(t, () => { if (!done && v.muted) unmute(); }, { once:true, passive:true }));
+  snd.addEventListener("click", e => { e.stopPropagation(); unmute(); });
+  v.addEventListener("playing", () => {
+    if (started || done) return; started = true; clearTimeout(tStart);
+    tEnd = setTimeout(() => finish(false), LEN);          /* site opens exactly 7.0 s after playback starts */
+    if (v.muted) snd.hidden = false;
+  });
+  v.addEventListener("ended", () => finish(false));
+  v.addEventListener("waiting", () => { if (started && v.currentTime > .3 && v.currentTime < 6.5) finish(true); });   /* connection too slow, video would stutter: open the site instead */
+  v.addEventListener("error", () => finish(true));
+  tStart = setTimeout(() => { if (!started) finish(true); }, 2500);   /* video could not start fast: open the site */
+  v.src = "intro-7s.mp4";
+  v.muted = false;
+  const p = v.play();
+  if (p && p.catch) p.catch(() => { v.muted = true; const q = v.play(); if (q && q.catch) q.catch(() => {}); });
+})();
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <filter id="rough" x="-4%" y="-4%" width="108%" height="108%">
